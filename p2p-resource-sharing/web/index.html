@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>P2P Student Resource Sharing</title>
+    <meta name="description" content="Decentralized peer-to-peer file sharing for students">
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <div class="logo">
+                    <span class="logo-icon">🔗</span>
+                    <h1>P2P Resource Sharing</h1>
+                </div>
+                <div class="peer-status" id="peerStatus">
+                    <span class="status-dot offline"></span>
+                    <span class="status-text">Connecting...</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Left Panel - Upload & Local Files -->
+            <section class="panel local-panel">
+                <div class="panel-header">
+                    <h2>📁 My Shared Files</h2>
+                    <span class="file-count" id="localFileCount">0 files</span>
+                </div>
+
+                <!-- Upload Area -->
+                <div class="upload-area" id="uploadArea">
+                    <div class="upload-content">
+                        <span class="upload-icon">📤</span>
+                        <p>Drag & drop files here</p>
+                        <p class="upload-hint">or click to browse</p>
+                        <input type="file" id="fileInput" multiple hidden>
+                    </div>
+                    <div class="upload-progress" id="uploadProgress" hidden>
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="uploadProgressFill"></div>
+                        </div>
+                        <span class="progress-text" id="uploadProgressText">Uploading...</span>
+                    </div>
+                </div>
+
+                <!-- Local Files List -->
+                <div class="file-list" id="localFileList">
+                    <div class="loading-placeholder">Loading files...</div>
+                </div>
+            </section>
+
+            <!-- Middle Panel - Peer Management -->
+            <section class="panel peers-panel">
+                <div class="panel-header">
+                    <h2>🌐 Network Peers</h2>
+                    <button class="btn btn-small" id="refreshPeersBtn" title="Refresh peers">
+                        <span>🔄</span>
+                    </button>
+                </div>
+
+                <!-- Add Peer Form -->
+                <div class="add-peer-form">
+                    <input type="text" id="peerIp" placeholder="IP Address" value="localhost">
+                    <input type="number" id="peerPort" placeholder="Port" min="1" max="65535">
+                    <button class="btn btn-primary" id="addPeerBtn">Add</button>
+                </div>
+
+                <!-- Peers List -->
+                <div class="peer-list" id="peerList">
+                    <div class="empty-state">
+                        <span>👥</span>
+                        <p>No peers added yet</p>
+                        <p class="hint">Add a peer to start sharing</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Right Panel - Remote Files & Downloads -->
+            <section class="panel remote-panel">
+                <div class="panel-header">
+                    <h2>📥 Remote Files</h2>
+                    <span class="selected-peer" id="selectedPeerLabel">Select a peer</span>
+                </div>
+
+                <!-- Remote Files List -->
+                <div class="file-list" id="remoteFileList">
+                    <div class="empty-state">
+                        <span>🔍</span>
+                        <p>Select a peer to browse files</p>
+                    </div>
+                </div>
+
+                <!-- Downloads Section -->
+                <div class="downloads-section">
+                    <div class="panel-header">
+                        <h2>⬇️ Downloads</h2>
+                        <button class="btn btn-small" id="refreshDownloadsBtn" title="Refresh">
+                            <span>🔄</span>
+                        </button>
+                    </div>
+                    <div class="file-list downloads-list" id="downloadsList">
+                        <div class="empty-state">
+                            <span>📂</span>
+                            <p>No downloads yet</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Toast Notifications -->
+        <div class="toast-container" id="toastContainer"></div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,5 @@
+This is a sample test file for demonstrating the P2P file sharing system.
+
+You can place any files here (PDFs, notes, images) to share with other peers.
+
+Files in this directory will be visible to connected peers.
